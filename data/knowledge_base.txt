@@ -1,0 +1,2 @@
+leave_policy: Employees receive 12 casual leaves per calendar year. Requests go to the reporting manager. Unused casual leave is not carried forward.
+expense_policy: Business expenses require receipts and manager approval.

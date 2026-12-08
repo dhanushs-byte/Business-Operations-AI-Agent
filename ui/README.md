@@ -1,0 +1,1 @@
+Optional UI folder. Use the FastAPI Swagger interface at http://127.0.0.1:8000/docs to run goals, approve/reject actions, and inspect run history. A separate frontend is not required by the supplied assignment PDFs.
