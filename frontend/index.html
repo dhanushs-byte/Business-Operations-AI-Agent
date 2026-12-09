@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA | AI Command Center</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="starfield"></div>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+            <h2>NOVA</h2>
+            <span>AI COMMAND CENTER</span>
+        </div>
+    </div>
+
+    <div class="system-status">
+        <span class="online-dot"></span>
+        <span id="connectionStatus">SYSTEM READY</span>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div class="eyebrow">GALACTIC BUSINESS OPERATIONS SYSTEM</div>
+        <h1>Command Your <span>AI Universe.</span></h1>
+        <p>
+            Give your AI agent a mission.
+            Watch it plan, execute tools and deliver results.
+        </p>
+    </section>
+
+    <!-- MISSION INPUT -->
+    <section class="mission-panel panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">MISSION CONTROL</span>
+                <h2>Launch a Mission</h2>
+            </div>
+            <span class="mission-symbol">◉</span>
+        </div>
+
+        <form id="goalForm">
+            <label for="goalInput">YOUR OBJECTIVE</label>
+
+            <textarea
+                id="goalInput"
+                placeholder="What should NOVA accomplish?"
+                minlength="3"
+                maxlength="2000"
+                required
+            ></textarea>
+
+            <div class="form-footer">
+                <span>Maximum 2000 characters</span>
+                <button type="submit" id="launchButton">
+                    ✦ LAUNCH MISSION
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+        <div class="stat-card panel">
+            <span class="stat-label">MISSION STATUS</span>
+            <strong id="runStatus">STANDBY</strong>
+            <span class="stat-icon blue">◉</span>
+        </div>
+
+        <div class="stat-card panel">
+            <span class="stat-label">EXECUTION STEPS</span>
+            <strong id="stepCount">0</strong>
+            <span class="stat-icon purple">⌘</span>
+        </div>
+
+        <div class="stat-card panel">
+            <span class="stat-label">TOTAL TOKENS</span>
+            <strong id="tokenCount">0</strong>
+            <span class="stat-icon blue">Ψ</span>
+        </div>
+
+        <div class="stat-card panel">
+            <span class="stat-label">ESTIMATED COST</span>
+            <strong id="costCount">N/A</strong>
+            <span class="stat-icon purple">$</span>
+        </div>
+    </section>
+
+    <!-- EXECUTION WORKSPACE -->
+    <section class="workspace">
+
+        <div class="timeline-panel panel">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">MISSION ACTIVITY</span>
+                    <h2>Execution Timeline</h2>
+                </div>
+
+                <span class="live-indicator">
+                    <span class="online-dot"></span>
+                    LIVE FEED
+                </span>
+            </div>
+
+            <div class="goal-display">
+                <span>ACTIVE GOAL</span>
+                <p id="activeGoal">Waiting for a new mission...</p>
+            </div>
+
+            <div id="timeline" class="timeline">
+                <div class="empty-state">
+                    <div class="empty-icon">✦</div>
+                    <h3>Awaiting Mission</h3>
+                    <p>Your agent's execution steps will appear here.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <aside class="side-column">
+
+            <!-- APPROVAL -->
+            <div class="approval-panel panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">HUMAN IN THE LOOP</span>
+                        <h2>Action Approval</h2>
+                    </div>
+                    <span class="approval-icon">⌛</span>
+                </div>
+
+                <div id="approvalContent">
+                    <div class="empty-state compact">
+                        <p>No pending actions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RESULT -->
+            <div class="result-panel panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">MISSION OUTPUT</span>
+                        <h2>Final Results</h2>
+                    </div>
+                    <span class="result-icon">✦</span>
+                </div>
+
+                <pre id="finalAnswer">Your mission results will appear here.</pre>
+            </div>
+
+            <!-- SECURITY -->
+            <div class="safety-panel panel">
+                <span class="eyebrow">SECURITY MONITOR</span>
+                <h3>Safety Guard</h3>
+                <p id="safetyMessage">
+                    <span class="online-dot"></span>
+                    Waiting for agent activity.
+                </p>
+            </div>
+
+        </aside>
+    </section>
+
+    <!-- MISSION REPLAY -->
+    <section class="replay-panel panel">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">AUDIT TRAIL</span>
+                <h2>Mission Replay</h2>
+            </div>
+            <span class="result-icon">↺</span>
+        </div>
+
+        <div class="replay-controls">
+            <button id="replayButton" type="button" disabled>
+                ↺ REPLAY MISSION
+            </button>
+            <span id="replayStatus">
+                Launch a mission to enable replay.
+            </span>
+        </div>
+
+        <div id="replayTimeline">
+            <div class="empty-state compact">
+                <p>Historical mission events will appear here.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span>NOVA AI COMMAND CENTER</span>
+        <span>POWERED BY BUSINESS OPERATIONS AI AGENT</span>
+    </footer>
+
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
